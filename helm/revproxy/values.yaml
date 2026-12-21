@@ -7,6 +7,14 @@ global:
   tls:
     cert:
     key:
+  # -- (map) External Secrets settings.
+  externalSecrets:
+    # -- (bool) Will use ExternalSecret resources to pull secrets from Secrets Manager instead of creating them locally.
+    deploy: false
+    # -- (string) Will deploy a separate External Secret Store for this service.
+    separateSecretStore: false
+    # -- (string) Name of a ClusterSecretStore to use instead of the namespaced SecretStore.
+    clusterSecretStoreRef: ""
   # -- (map) GCP configuration
   gcp:
     enabled: false
@@ -315,3 +323,8 @@ openshiftRoute:
     insecureEdgeTerminationPolicy: "Redirect"
   # -- (string) Wildcard policy for the Route. Valid options are "None" and "Subdomain".
   wildcardPolicy: "None"
+
+# -- (map) External Secrets settings.
+externalSecrets:
+  # -- (string) Name of a Secrets Manager secret holding `tls.crt` and `tls.key`. When set (and global.externalSecrets.deploy is true), "gen3-certs" is an ExternalSecret, so the private key is neither stored in Helm values nor regenerated on every render.
+  gen3Certs:

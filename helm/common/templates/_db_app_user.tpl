@@ -75,8 +75,7 @@ metadata:
 spec:
   refreshInterval: 5m
   secretStoreRef:
-    name: {{ include "common.SecretStore" . }}
-    kind: SecretStore
+    {{- include "common.externalSecrets.storeRef" . | nindent 4 }}
   target:
     name: {{ $settings.secretName }}
     creationPolicy: Owner

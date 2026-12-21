@@ -198,8 +198,8 @@ spec:
                     deletionPolicy: Delete
                     refreshInterval: 30s
                     secretStoreRefs:
-                      - name: gen3-secret-store
-                        kind: SecretStore
+                      - name: {{ $.Values.global.externalSecrets.clusterSecretStoreRef | default "gen3-secret-store" }}
+                        kind: {{ if $.Values.global.externalSecrets.clusterSecretStoreRef }}ClusterSecretStore{{ else }}SecretStore{{ end }}
                     selector:
                       secret:
                         name: ${NEW_SECRET_NAME}-json

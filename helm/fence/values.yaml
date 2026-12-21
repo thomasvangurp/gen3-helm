@@ -136,6 +136,8 @@ externalSecrets:
   fenceGoogleStorageCredsSecret:
   # -- (string) Will override the name of the aws secrets manager secret. Default is "fence-config"
   fenceConfig:
+  # -- (string) Name of a Secrets Manager secret whose `creds.json` property holds Fence's creds.json. When set (and global.externalSecrets.deploy is true), "fence-creds" is an ExternalSecret instead of a chart-rendered Secret, so the database password never appears in rendered manifests.
+  fenceCreds:
   # -- (bool) Whether to create the database and Secrets Manager secrets via PushSecret.
   pushSecret: false
   # -- (string) Will override the name of the aws secrets manager secret. Default is "Values.global.environment-.Chart.Name-creds"

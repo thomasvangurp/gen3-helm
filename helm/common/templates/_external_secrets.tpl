@@ -20,6 +20,21 @@
 
 
 {{/*
+  secretStoreRef body for an ExternalSecret: the configured ClusterSecretStore
+  when global.externalSecrets.clusterSecretStoreRef is set, otherwise the
+  chart's namespaced SecretStore (the previous behaviour).
+*/}}
+{{- define "common.externalSecrets.storeRef" -}}
+{{- if .Values.global.externalSecrets.clusterSecretStoreRef -}}
+name: {{ .Values.global.externalSecrets.clusterSecretStoreRef }}
+kind: ClusterSecretStore
+{{- else -}}
+name: {{ include "common.SecretStore" . }}
+kind: SecretStore
+{{- end }}
+{{- end -}}
+
+{{/*
     ExternalSecrets Object
 */}}
 {{- define "common.externalSecret.db" -}}
@@ -31,8 +46,7 @@ metadata:
 spec:
   refreshInterval: 5m
   secretStoreRef:
-    name: {{include "common.SecretStore" .}}
-    kind: SecretStore
+    {{- include "common.externalSecrets.storeRef" . | nindent 4 }}
   target:
     name: {{ $.Chart.Name }}-dbcreds
     creationPolicy: Owner

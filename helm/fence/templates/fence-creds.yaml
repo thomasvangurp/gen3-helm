@@ -1,3 +1,21 @@
+{{- if and .Values.global.externalSecrets.deploy .Values.externalSecrets.fenceCreds }}
+apiVersion: {{ include "common.externalSecrets.apiVersion" . }}
+kind: ExternalSecret
+metadata:
+  name: fence-creds
+spec:
+  refreshInterval: 5m
+  secretStoreRef:
+    {{- include "common.externalSecrets.storeRef" . | nindent 4 }}
+  target:
+    name: fence-creds
+    creationPolicy: Owner
+  data:
+    - secretKey: creds.json
+      remoteRef:
+        key: {{ .Values.externalSecrets.fenceCreds }}
+        property: creds.json
+{{- else }}
 apiVersion: v1
 kind: Secret
 metadata:
@@ -16,4 +34,4 @@ stringData:
         "google_client_id": "YOUR.GOOGLE.CLIENT",
         "hmac_key": ""
       }
-
+{{- end }}

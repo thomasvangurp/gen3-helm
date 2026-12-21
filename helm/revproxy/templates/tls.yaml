@@ -8,6 +8,24 @@ tls.crt: {{ (.Values.global.tls.cert | default $cert.Cert) | b64enc }}
 tls.key: {{ (.Values.global.tls.key | default $cert.Key) | b64enc }}
 {{- end -}}
 
+{{- if and .Values.global.externalSecrets.deploy .Values.externalSecrets.gen3Certs }}
+apiVersion: {{ include "common.externalSecrets.apiVersion" . }}
+kind: ExternalSecret
+metadata:
+  name: gen3-certs
+spec:
+  refreshInterval: 5m
+  secretStoreRef:
+    {{- include "common.externalSecrets.storeRef" . | nindent 4 }}
+  target:
+    name: gen3-certs
+    creationPolicy: Owner
+    template:
+      type: kubernetes.io/tls
+  dataFrom:
+    - extract:
+        key: {{ .Values.externalSecrets.gen3Certs }}
+{{- else }}
 apiVersion: v1
 kind: Secret
 type: kubernetes.io/tls
@@ -20,3 +38,4 @@ metadata:
     release: {{ .Release.Name }}
 data:
 {{ ( include "gen-certs" . ) | indent 2 }}
+{{- end }}

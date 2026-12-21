@@ -70,7 +70,7 @@ spec:
                   key: port
                   optional: false
             - name: PGSSLMODE
-              value: disable
+              value: {{ .Values.postgres.sslMode | default "disable" | quote }}
             - name: DBREADY
               valueFrom:
                 secretKeyRef:
